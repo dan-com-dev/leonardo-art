@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4ecd8">
+  <meta name="description" content="Дневник Леонардо из Винчи: искусство, наука, Тайная вечеря, Мона Лиза и тайна сфумато.">
+  <title>Леонардо да Винчи — Дневник мастера Возрождения</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f4ecd8;
+      --paper-light: #fbf7ec;
+      --paper-deep: #e8dcc0;
+      --ink: #2b2118;
+      --ink-soft: #5d4b39;
+      --bronze: #8c6239;
+      --bronze-dark: #684728;
+      --gold: #b48b55;
+      --line: rgba(115, 79, 43, .28);
+      --shadow: rgba(58, 39, 20, .16);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --body: "Lora", Georgia, serif;
+      --content: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.8;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.55), transparent 34%),
+        radial-gradient(ellipse at 88% 30%, rgba(176,139,85,.09), transparent 31%),
+        repeating-linear-gradient(0deg, rgba(102,74,40,.018) 0, rgba(102,74,40,.018) 1px, transparent 1px, transparent 5px);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .progress-track {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      height: 3px;
+      background: rgba(140,98,57,.12);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #8c6239, #c49a5e);
+      transform-origin: left;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244,236,216,.91);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap {
+      width: min(var(--content), calc(100% - 48px));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--bronze);
+      border-radius: 50%;
+      color: var(--bronze-dark);
+      font: 600 25px/1 var(--serif);
+      font-style: italic;
+      box-shadow: inset 0 0 0 3px rgba(140,98,57,.10);
+    }
+    .brand-name {
+      display: block;
+      font: 600 20px/1 var(--serif);
+      letter-spacing: .04em;
+    }
+    .brand-caption {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font: 10px/1.2 var(--body);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .main-nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 32px); }
+    .main-nav a {
+      position: relative;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 1px;
+      background: var(--bronze);
+      transition: right .25s ease;
+    }
+    .main-nav a:hover { color: var(--bronze-dark); }
+    .main-nav a:hover::after { right: 0; }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .hero {
+      position: relative;
+      min-height: min(780px, calc(100svh - 76px));
+      display: grid;
+      align-items: center;
+      padding: 82px 0 92px;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(140,98,57,.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -250px; right: 8%; box-shadow: 0 0 0 18px rgba(140,98,57,.025), 0 0 0 38px rgba(140,98,57,.02); }
+    .hero::after { bottom: -330px; left: -180px; }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+      align-items: center;
+      gap: clamp(38px, 7vw, 100px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: var(--bronze-dark);
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--bronze); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 23px;
+      font-size: clamp(54px, 7.5vw, 98px);
+      line-height: .96;
+      letter-spacing: -.035em;
+    }
+    h1 span { color: var(--bronze); font-style: italic; }
+    .hero-title-sub {
+      display: block;
+      max-width: 650px;
+      margin-top: 16px;
+      color: var(--bronze-dark);
+      font: 500 clamp(24px, 3.1vw, 38px)/1.08 var(--serif);
+      letter-spacing: -.01em;
+    }
+    .hero-subtitle {
+      max-width: 590px;
+      margin-bottom: 18px;
+      color: var(--ink-soft);
+      font: 500 clamp(20px, 2.1vw, 25px)/1.45 var(--serif);
+    }
+    .hero-copy {
+      max-width: 560px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; margin-top: 35px; }
+    .button-primary, .button-quiet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--bronze);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+    .button-primary {
+      color: var(--paper-light);
+      background: var(--bronze);
+      box-shadow: 5px 5px 0 rgba(140,98,57,.13);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .button-primary:hover { background: var(--bronze-dark); transform: translateY(-2px); box-shadow: 7px 7px 0 rgba(140,98,57,.13); }
+    .button-quiet {
+      min-height: 42px;
+      padding: 0 16px;
+      color: var(--bronze-dark);
+      background: transparent;
+      font-size: 12px;
+    }
+    .button-quiet:hover { background: rgba(140,98,57,.08); }
+    .arrow { font-size: 18px; line-height: 1; }
+
+    .hero-art-wrap { position: relative; width: min(100%, 460px); justify-self: center; }
+    .hero-art-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8% 7% 7% 7%;
+      border: 1px solid rgba(140,98,57,.35);
+      border-radius: 50%;
+      transform: rotate(-12deg);
+    }
+    .hero-art-wrap::after {
+      content: "STUDIARE · OSSERVARE · CREARE";
+      position: absolute;
+      left: 50%;
+      bottom: -22px;
+      width: max-content;
+      color: var(--bronze);
+      font: 10px/1 var(--body);
+      letter-spacing: .22em;
+      transform: translateX(-50%);
+    }
+    .hero-art {
+      position: relative;
+      width: 100%;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.5), rgba(221,203,166,.18));
+      clip-path: polygon(8% 0, 92% 0, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0 92%, 0 8%);
+      filter: drop-shadow(16px 18px 16px rgba(60,40,20,.14));
+    }
+    .hero-art .image-frame { aspect-ratio: 1 / 1.05; }
+    .hero-caption { justify-content: center; flex-wrap: wrap; }
+    .hero-note {
+      position: absolute;
+      right: -24px;
+      top: 13%;
+      z-index: 3;
+      width: 118px;
+      padding: 13px 10px;
+      color: var(--ink-soft);
+      background: rgba(251,247,236,.93);
+      border: 1px solid var(--line);
+      box-shadow: 5px 7px 18px var(--shadow);
+      font: italic 15px/1.2 var(--serif);
+      text-align: center;
+      transform: rotate(7deg);
+    }
+    .hero-note small { display: block; margin-top: 7px; color: var(--bronze); font: 9px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+
+    .section { position: relative; padding: 106px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-heading { max-width: 760px; margin: 0 auto 62px; text-align: center; }
+    .section-number {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--bronze);
+      font: italic 19px/1 var(--serif);
+    }
+    h2 {
+      margin-bottom: 16px;
+      font-size: clamp(42px, 5vw, 62px);
+      line-height: 1.04;
+      letter-spacing: -.02em;
+    }
+    .section-intro { max-width: 640px; margin: 0 auto; color: var(--ink-soft); font-size: 14px; }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin: 30px 0 0;
+      color: var(--gold);
+      font-size: 15px;
+    }
+    .ornament::before, .ornament::after { content: ""; width: 48px; height: 1px; background: var(--line); }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .92fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 92px);
+    }
+    .story-grid.reverse { grid-template-columns: minmax(320px, .92fr) minmax(0, 1fr); }
+    .story-grid.reverse .story-media { order: -1; }
+    .story-copy h3 {
+      margin-bottom: 18px;
+      color: var(--bronze-dark);
+      font-size: 30px;
+      line-height: 1.1;
+    }
+    .story-copy p { margin-bottom: 18px; color: var(--ink-soft); font-size: 14px; }
+    .story-copy p:last-child { margin-bottom: 0; }
+    .dropcap::first-letter {
+      float: left;
+      margin: 7px 10px 0 0;
+      color: var(--bronze);
+      font: 600 64px/.72 var(--serif);
+    }
+    .margin-note {
+      position: relative;
+      margin-top: 30px;
+      padding: 17px 20px 17px 24px;
+      border-left: 2px solid var(--gold);
+      background: rgba(255,255,255,.27);
+      color: var(--ink-soft);
+      font: italic 17px/1.55 var(--serif);
+    }
+    .margin-note::before { content: "✦"; position: absolute; left: -8px; top: -13px; padding: 0 3px; color: var(--bronze); background: var(--paper); font-size: 12px; }
+
+    .image-frame {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 13px;
+      background: #e6d8b8;
+      border: 1px solid rgba(140,98,57,.58);
+      box-shadow: 0 15px 34px rgba(58,39,20,.12), inset 0 0 0 4px rgba(255,255,255,.28);
+    }
+    .image-frame::before, .image-frame::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .image-frame::before { inset: 6px; border: 1px solid rgba(140,98,57,.38); }
+    .image-frame::after {
+      inset: 0;
+      opacity: .72;
+      background:
+        linear-gradient(var(--bronze),var(--bronze)) left 7px top 7px / 22px 1px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) left 7px top 7px / 1px 22px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) right 7px top 7px / 22px 1px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) right 7px top 7px / 1px 22px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) left 7px bottom 7px / 22px 1px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) left 7px bottom 7px / 1px 22px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) right 7px bottom 7px / 22px 1px no-repeat,
+        linear-gradient(var(--bronze),var(--bronze)) right 7px bottom 7px / 1px 22px no-repeat;
+    }
+    .image-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .65s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+      filter: sepia(.06) saturate(.9);
+    }
+    .image-frame img.loaded { opacity: 1; }
+    .image-frame:hover img.loaded { transform: scale(1.035); filter: sepia(0) saturate(1.05); }
+    .image-frame .art-placeholder {
+      position: absolute;
+      inset: 13px;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 12px;
+      padding: 22px;
+      color: rgba(104,71,40,.82);
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,.42), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(140,98,57,.055) 0 1px, transparent 1px 8px),
+        #e6d8b8;
+    }
+    .art-placeholder .placeholder-symbol { font: 68px/1 var(--serif); opacity: .65; }
+    .art-placeholder span:last-child { max-width: 220px; font: italic 17px/1.3 var(--serif); }
+    .image-frame img.loaded ~ .art-placeholder { display: none; }
+    .image-frame img.failed { display: none; }
+    .story-media .image-frame { aspect-ratio: 4 / 5; }
+    .story-media.wide .image-frame { aspect-ratio: 1.56 / 1; }
+    .story-media.tall .image-frame { aspect-ratio: 3 / 4; }
+    .image-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 12px 3px 0;
+      color: var(--ink-soft);
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+    .image-caption a { color: var(--bronze-dark); text-decoration-color: rgba(140,98,57,.4); text-underline-offset: 3px; }
+
+    .study-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 70px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+    .study-item {
+      min-height: 160px;
+      padding: 25px 27px;
+      background: rgba(248,242,226,.84);
+    }
+    .study-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--bronze-dark);
+      font: 500 25px/1.1 var(--serif);
+    }
+    .study-item span { color: var(--ink-soft); font-size: 12px; line-height: 1.65; }
+
+    .last-supper-section { background: rgba(226,211,179,.22); }
+    .last-supper-section .story-grid { align-items: start; }
+    .last-supper-section .story-media { padding-top: 8px; }
+    .last-supper-section .story-media .image-frame { aspect-ratio: 1.55 / 1; }
+    .composition-note {
+      margin-top: 26px;
+      padding: 19px 22px;
+      border: 1px solid rgba(140,98,57,.3);
+      background: rgba(251,247,236,.62);
+    }
+    .composition-note strong { display: block; margin-bottom: 7px; color: var(--bronze-dark); font: 600 20px/1.1 var(--serif); }
+    .composition-note p { margin: 0; font-size: 13px; }
+
+    .mona-section .story-grid { align-items: center; }
+    .mona-section .story-media .image-frame { aspect-ratio: 4 / 5; }
+    .quote-block {
+      position: relative;
+      margin: 28px 0 0;
+      padding: 26px 26px 23px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      color: var(--bronze-dark);
+      font: italic 27px/1.25 var(--serif);
+      text-align: center;
+    }
+    .quote-block::before { content: "“"; position: absolute; top: -10px; left: 50%; padding: 0 12px; color: var(--gold); background: var(--paper); font: 52px/1 var(--serif); transform: translateX(-50%); }
+    .quote-block span { display: block; margin-top: 12px; color: var(--ink-soft); font: 10px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
+
+    .mirror-section {
+      padding: 95px 0 108px;
+      border-top: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(180,139,85,.16), transparent 58%),
+        rgba(226,211,179,.24);
+    }
+    .mirror-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid rgba(140,98,57,.48);
+      outline: 1px solid rgba(140,98,57,.2);
+      outline-offset: 7px;
+      background: rgba(251,247,236,.62);
+      box-shadow: 0 18px 45px rgba(58,39,20,.09);
+      text-align: center;
+    }
+    .mirror-icon { margin-bottom: 8px; color: var(--bronze); font-size: 27px; }
+    .mirror-card h2 { margin-bottom: 12px; font-size: clamp(36px, 4vw, 48px); }
+    .mirror-description { max-width: 570px; margin: 0 auto 28px; color: var(--ink-soft); font-size: 13px; }
+    .secret-paper {
+      position: relative;
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 26px;
+      padding: 30px clamp(18px, 5vw, 52px);
+      border-top: 1px dashed rgba(140,98,57,.5);
+      border-bottom: 1px dashed rgba(140,98,57,.5);
+      background: repeating-linear-gradient(0deg, transparent 0 34px, rgba(140,98,57,.12) 34px 35px);
+    }
+    .secret-handwriting {
+      max-width: 620px;
+      margin: 0;
+      color: #59412c;
+      font: italic 25px/1.55 var(--serif);
+      transform: scaleX(-1);
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+    }
+    .secret-handwriting.is-readable { transform: scaleX(1); }
+    .mirror-status { min-height: 20px; margin: 12px 0 0; color: var(--bronze-dark); font-size: 11px; letter-spacing: .08em; }
+
+    .closing {
+      padding: 72px 0 55px;
+      text-align: center;
+    }
+    .closing-mark { margin-bottom: 14px; color: var(--bronze); font: italic 42px/1 var(--serif); }
+    .closing p { max-width: 550px; margin: 0 auto; color: var(--ink-soft); font: italic 20px/1.5 var(--serif); }
+    .site-footer {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .12s; }
+    .reveal-delay-2 { transition-delay: .22s; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(270px, .8fr); gap: 32px; }
+      .hero-note { right: -6px; }
+      .story-grid, .story-grid.reverse { gap: 42px; }
+      .main-nav { gap: 15px; }
+      .main-nav a { font-size: 10px; }
+    }
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 72px; }
+      .nav-wrap { width: min(100% - 32px, var(--content)); min-height: 68px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: 18px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .main-nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 18px 24px 23px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(244,236,216,.98);
+        box-shadow: 0 12px 18px rgba(58,39,20,.07);
+      }
+      .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 20px; }
+      .main-nav a { width: fit-content; font-size: 11px; }
+      .container { width: min(100% - 34px, var(--content)); }
+      .hero { min-height: auto; padding: 72px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-copy, .hero-subtitle { max-width: 100%; }
+      h1 { font-size: clamp(56px, 15vw, 78px); }
+      .hero-art-wrap { width: min(82%, 390px); }
+      .hero-art { padding: 17px; }
+      .hero-note { right: -25px; width: 104px; }
+      .section { padding: 78px 0; }
+      .section-heading { margin-bottom: 42px; }
+      .story-grid, .story-grid.reverse { grid-template-columns: 1fr; gap: 30px; }
+      .story-grid.reverse .story-media { order: 0; }
+      .story-media { width: min(100%, 500px); margin-inline: auto; }
+      .story-copy h3 { font-size: 27px; }
+      .study-strip { grid-template-columns: 1fr; margin-top: 48px; }
+      .study-item { min-height: auto; padding: 21px 23px; }
+      .last-supper-section .story-grid { gap: 34px; }
+      .mona-section .story-media { order: 0; }
+      .quote-block { font-size: 24px; }
+      .mirror-section { padding: 75px 0 85px; }
+    }
+    @media (max-width: 390px) {
+      .brand-caption { font-size: 8px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .hero-art-wrap { width: 88%; }
+      .hero-note { right: -17px; }
+      .image-caption { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="В начало дневника">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>
+          <span class="brand-name">Leonardo</span>
+          <span class="brand-caption">Taccuino · дневник</span>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#intellect">Интеллект и природа</a>
+        <a href="#last-supper">Тайная вечеря</a>
+        <a href="#mona-lisa">Мона Лиза</a>
+        <a href="#mirror">Мои записи</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Мои записи об искусстве и исследовании природы · XV–XVI века</p>
+          <h1>Я — Леонардо <span>из Винчи.</span><small class="hero-title-sub">Дневник мастера Высокого Возрождения</small></h1>
+          <p class="hero-subtitle">Я верю, что искусство и наука едины.</p>
+          <p class="hero-copy">Для меня кисть продолжает мысль, наблюдение рождает замысел, а природа остаётся величайшим учителем.</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#intellect">Открыть мой дневник <span class="arrow" aria-hidden="true">↘</span></a>
+            <a class="button-quiet" href="#mirror">К тайной записи <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="hero-art-wrap reveal reveal-delay-1">
+          <div class="hero-art">
+            <figure class="image-frame" style="margin:0">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Vitruvian_Man_by_Leonardo_da_Vinci.jpg/960px-Vitruvian_Man_by_Leonardo_da_Vinci.jpg" alt="Витрувианский человек — мой рисунок пропорций человеческого тела" loading="eager" fetchpriority="high">
+              <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">✧</span><span>Мой поиск гармонии человеческих пропорций</span></div>
+            </figure>
+            <div class="image-caption hero-caption"><span>«Витрувианский человек»</span><a href="https://commons.wikimedia.org/wiki/File:Vitruvian_Man_by_Leonardo_da_Vinci.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></div>
+          </div>
+          <div class="hero-note">«Моё первое правило — наблюдать»<small>Из моих размышлений</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="intellect">
+      <div class="container">
+        <header class="section-heading reveal">
+          <span class="section-number">I · Наблюдение</span>
+          <h2>Интеллект и природа</h2>
+          <p class="section-intro">Я изучаю мир не по отдельным частям: в движении воды, строении цветка и человеческом жесте я ищу единый замысел природы.</p>
+          <div class="ornament" aria-hidden="true">✦</div>
+        </header>
+
+        <div class="story-grid">
+          <div class="story-copy reveal">
+            <h3>Я учусь у природы</h3>
+            <p class="dropcap">С четырнадцати лет я посвящаю себя исследованию мира. Я изучаю живопись и архитектуру, математику и физику, астрономию и анатомию человека и животных. Я наблюдаю, как устроены мышцы и кости, как движутся вода и воздух, как меняется свет на поверхности предметов.</p>
+            <p>Я делаю наброски механизмов и проектирую летательные аппараты, пытаясь понять законы полёта птиц. Мне важно не просто представить машину, но разобраться, какие силы приведут её в движение.</p>
+            <p>В «Мадонне в гроте» (1483–1486) я стремился соединить живые фигуры с дыханием природы. Я внимательно изучал ботанику: травы, цветы, листья и камни. Точное знание растений помогает мне создавать убедительную среду, а понимание работы мышц — передавать вес тела, поворот головы и едва заметное движение руки.</p>
+            <div class="margin-note">Я рисую то, что вижу, но стараюсь понять и то, что скрыто под поверхностью.</div>
+          </div>
+
+          <div class="story-media tall reveal reveal-delay-1">
+            <figure style="margin:0">
+              <div class="image-frame">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Madonna_of_the_Rocks_by_Leonardo_da_Vinci%2C_Louvre_version.jpg" alt="Моя картина «Мадонна в гроте»" loading="lazy">
+                <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">❧</span><span>Мадонна в гроте · свет, природа и человеческое чувство</span></div>
+              </div>
+              <figcaption class="image-caption"><span>«Мадонна в гроте», около 1483–1486</span><a href="https://commons.wikimedia.org/wiki/File:Madonna_of_the_Rocks_by_Leonardo_da_Vinci,_Louvre_version.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="study-strip reveal" aria-label="Области моих исследований">
+          <div class="study-item"><strong>Анатомия</strong><span>Я исследую мышцы, кости и пропорции, чтобы понимать устройство и движение тела.</span></div>
+          <div class="study-item"><strong>Математика и физика</strong><span>Я ищу закономерности, которые объясняют равновесие, перспективу и движение.</span></div>
+          <div class="study-item"><strong>Механика полёта</strong><span>Я наблюдаю за птицами и переношу свои наблюдения в проекты летательных аппаратов.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section last-supper-section" id="last-supper">
+      <div class="container">
+        <header class="section-heading reveal">
+          <span class="section-number">II · Человеческие чувства</span>
+          <h2>Тайная вечеря</h2>
+          <p class="section-intro">1495–1498 · Я превращаю один миг в целую историю — через жесты, взгляды и движение чувств.</p>
+          <div class="ornament" aria-hidden="true">✦</div>
+        </header>
+
+        <div class="story-grid reverse">
+          <div class="story-copy reveal">
+            <h3>Мгновение, в котором меняется всё</h3>
+            <p class="dropcap">В миланском монастыре Санта-Мария-делле-Грацие я создаю роспись «Тайная вечеря». Я выбираю момент, когда Христос произносит: «Один из вас предаст меня». Эти слова словно проходят через стол и заставляют каждого апостола откликнуться по-своему.</p>
+            <p>Я передаю целую гамму чувств: гнев, страх и недоумение. Одни апостолы резко поворачиваются к соседям, другие задают вопросы, третьи замирают. Я связываю их жесты в единое движение, чтобы взгляд зрителя переходил от одного лица к другому.</p>
+            <p>Я экспериментирую с составом красок и связующими веществами, работая по сухой подготовленной стене, а не в привычной технике фрески по влажной штукатурке. Мне хочется добиться тонких переходов света и тени, хотя такой опыт оказался непростым для долговечности росписи.</p>
+            <p>Иуду я отделяю лёгкой тенью, не выводя его из общего круга апостолов. В его руке я оставляю кошелёк — немой знак предательства, который можно заметить среди напряжённых жестов.</p>
+            <div class="composition-note">
+              <strong>Мой замысел</strong>
+              <p>Я строю композицию вокруг центральной фигуры Христа и группирую апостолов так, чтобы их движения раскрывали смысл происходящего.</p>
+            </div>
+          </div>
+
+          <div class="story-media wide reveal reveal-delay-1">
+            <figure style="margin:0">
+              <div class="image-frame">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Last_Supper_by_Leonardo_da_Vinci.jpg/1280px-Last_Supper_by_Leonardo_da_Vinci.jpg" alt="Моя роспись «Тайная вечеря» в миланском монастыре" loading="lazy">
+                <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">✧</span><span>Тайная вечеря · двенадцать откликов на одну весть</span></div>
+              </div>
+              <figcaption class="image-caption"><span>«Тайная вечеря», 1495–1498 · Милан</span><a href="https://commons.wikimedia.org/wiki/File:Last_Supper_by_Leonardo_da_Vinci.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mona-section" id="mona-lisa">
+      <div class="container">
+        <header class="section-heading reveal">
+          <span class="section-number">III · Свет и загадка</span>
+          <h2>Мона Лиза и тайна сфумато</h2>
+          <p class="section-intro">1503–1519 · Я ищу такую живопись, в которой граница между образом и воздухом почти исчезает.</p>
+          <div class="ornament" aria-hidden="true">✦</div>
+        </header>
+
+        <div class="story-grid">
+          <div class="story-copy reveal">
+            <h3>Улыбка, которую нельзя разгадать до конца</h3>
+            <p class="dropcap">Около 1503 года я начинаю портрет Лизы — «Мону Лизу». Я возвращаюсь к нему и продолжаю совершенствовать образ. Меня интересует не только сходство: я хочу передать внутреннюю жизнь человека — то чувство, которое меняется, пока на него смотрят.</p>
+            <p>Я соединяю тёплый, мягкий образ женщины с холодным голубовато-зеленоватым пейзажем позади неё. Контраст помогает мне отделить фигуру от глубины пространства, но не разрушить единство портрета.</p>
+            <p>Для этого я использую сфумато — «туманность». Я смягчаю очертания, позволяю линиям и цветам незаметно перетекать друг в друга. Вместо резкой границы появляются тончайшие переходы света и тени. Поэтому улыбка кажется то ясной, то почти исчезающей, а выражение лица словно меняется вместе со взглядом зрителя.</p>
+            <blockquote class="quote-block">Мне удалось создать картину действительно божественную…<span>Моё размышление о живописи</span></blockquote>
+          </div>
+
+          <div class="story-media reveal reveal-delay-1">
+            <figure style="margin:0">
+              <div class="image-frame">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Mona_Lisa.jpg/960px-Mona_Lisa.jpg" alt="Мой портрет «Мона Лиза»" loading="lazy">
+                <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">❧</span><span>Мона Лиза · улыбка между светом и тенью</span></div>
+              </div>
+              <figcaption class="image-caption"><span>«Мона Лиза», начало работы около 1503 года</span><a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mirror-section" id="mirror">
+      <div class="container">
+        <div class="mirror-card reveal">
+          <div class="mirror-icon" aria-hidden="true">☽</div>
+          <span class="section-number">Из личных записей</span>
+          <h2>Тайная заметка Леонардо</h2>
+          <p class="mirror-description">Я нередко записываю мысли зеркальным письмом — справа налево. Эту заметку я также оставил в зеркальном виде, чтобы сохранить привычный облик моих записей.</p>
+          <div class="secret-paper">
+            <p class="secret-handwriting" id="secretText">Я замечаю в природе бесконечное множество форм. Чем внимательнее я всматриваюсь в малое, тем яснее мне открывается устройство великого.</p>
+          </div>
+          <button class="button-primary" id="mirrorToggle" type="button" aria-pressed="true" aria-controls="secretText">Режим зеркального письма <span class="arrow" aria-hidden="true">↔</span></button>
+          <p class="mirror-status" id="mirrorStatus" aria-live="polite">Запись отражена зеркально — нажми, чтобы прочитать.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container reveal">
+        <div class="closing-mark" aria-hidden="true">L · V</div>
+        <p>Я продолжаю задавать вопросы миру — ведь в каждом наблюдении может скрываться начало нового открытия.</p>
+        <div class="ornament" aria-hidden="true">✦</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Дневник Леонардо из Винчи · Искусство и наука едины</footer>
+
+  <script>
+    // Плавное появление блоков при прокрутке.
+    (function () {
+      const revealItems = document.querySelectorAll('.reveal');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach((item) => observer.observe(item));
+      }
+    })();
+
+    // Аккуратная загрузка изображений и показ декоративной заглушки при ошибке.
+    document.querySelectorAll('.image-frame img').forEach((img) => {
+      const markLoaded = () => img.classList.add('loaded');
+      const markFailed = () => img.classList.add('failed');
+      img.addEventListener('load', markLoaded, { once: true });
+      img.addEventListener('error', markFailed, { once: true });
+      if (img.complete && img.naturalWidth > 0) markLoaded();
+      if (img.complete && img.naturalWidth === 0) markFailed();
+    });
+
+    // Переключение зеркального письма: начальное состояние — отражённое.
+    const mirrorButton = document.getElementById('mirrorToggle');
+    const secretText = document.getElementById('secretText');
+    const mirrorStatus = document.getElementById('mirrorStatus');
+
+    mirrorButton.addEventListener('click', () => {
+      const isReadable = secretText.classList.toggle('is-readable');
+      mirrorButton.setAttribute('aria-pressed', String(!isReadable));
+      mirrorButton.innerHTML = isReadable
+        ? 'Вернуть зеркальное письмо <span class="arrow" aria-hidden="true">↔</span>'
+        : 'Режим зеркального письма <span class="arrow" aria-hidden="true">↔</span>';
+      mirrorStatus.textContent = isReadable
+        ? 'Теперь запись читается слева направо.'
+        : 'Запись снова отражена зеркально.';
+    });
+
+    // Мобильная навигация.
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    });
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+      });
+    });
+
+    // Индикатор прокрутки страницы.
+    const progressBar = document.getElementById('progressBar');
+    let progressTicking = false;
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+      progressTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!progressTicking) {
+        window.requestAnimationFrame(updateProgress);
+        progressTicking = true;
+      }
+    }, { passive: true });
+    updateProgress();
+  </script>
+</body>
+</html>
