@@ -392,13 +392,16 @@
     .image-frame img {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 100%;
+      height: auto;
       opacity: 0;
       transition: opacity .65s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
       filter: sepia(.06) saturate(.9);
     }
+    /* После загрузки рамка подстраивается под естественные пропорции изображения. */
+    .image-frame.has-image { aspect-ratio: auto !important; }
     .image-frame img.loaded { opacity: 1; }
+    .image-frame:hover img.loaded { transform: scale(1.035); filter: sepia(0) saturate(1.05); }
     .image-frame:hover img.loaded { transform: scale(1.035); filter: sepia(0) saturate(1.05); }
     .image-frame .art-placeholder {
       position: absolute;
@@ -553,53 +556,132 @@
       .main-nav { gap: 15px; }
       .main-nav a { font-size: 10px; }
     }
-    @media (max-width: 700px) {
+
+    /* Планшеты и телефоны: все основные сетки переходят в одну колонку. */
+    @media (max-width: 768px) {
       html { scroll-padding-top: 72px; }
-      .nav-wrap { width: min(100% - 32px, var(--content)); min-height: 68px; }
+      .nav-wrap {
+        position: relative;
+        width: min(100% - 32px, var(--content));
+        min-height: 68px;
+      }
       .brand-mark { width: 36px; height: 36px; }
       .brand-name { font-size: 18px; }
-      .menu-toggle { display: grid; place-items: center; }
+      .menu-toggle { display: grid; place-items: center; flex: 0 0 auto; }
       .main-nav {
         position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
+        top: 100%;
+        left: -16px;
+        right: -16px;
         display: none;
-        padding: 18px 24px 23px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 22px;
+        padding: 18px 22px 22px;
         border-bottom: 1px solid var(--line);
         background: rgba(244,236,216,.98);
         box-shadow: 0 12px 18px rgba(58,39,20,.07);
       }
-      .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 20px; }
-      .main-nav a { width: fit-content; font-size: 11px; }
+      .main-nav.open { display: flex; }
+      .main-nav a {
+        max-width: 100%;
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
       .container { width: min(100% - 34px, var(--content)); }
-      .hero { min-height: auto; padding: 72px 0 75px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero { min-height: auto; padding: 70px 0 78px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+      .hero-content, .story-copy, .story-media { min-width: 0; }
+      h1 {
+        max-width: 100%;
+        font-size: clamp(42px, 10vw, 68px);
+        line-height: 1;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+      }
+      .hero-title-sub { font-size: clamp(23px, 5.2vw, 34px); }
+      .hero-subtitle { font-size: clamp(20px, 4vw, 24px); }
       .hero-copy, .hero-subtitle { max-width: 100%; }
-      h1 { font-size: clamp(56px, 15vw, 78px); }
-      .hero-art-wrap { width: min(82%, 390px); }
+      .hero-art-wrap { width: min(84%, 460px); }
       .hero-art { padding: 17px; }
-      .hero-note { right: -25px; width: 104px; }
+      .hero-note { right: -18px; width: 106px; }
       .section { padding: 78px 0; }
       .section-heading { margin-bottom: 42px; }
-      .story-grid, .story-grid.reverse { grid-template-columns: 1fr; gap: 30px; }
+      .section-heading h2 { font-size: clamp(38px, 8vw, 54px); overflow-wrap: anywhere; hyphens: auto; }
+      .story-grid, .story-grid.reverse { grid-template-columns: minmax(0, 1fr); gap: 30px; }
       .story-grid.reverse .story-media { order: 0; }
-      .story-media { width: min(100%, 500px); margin-inline: auto; }
-      .story-copy h3 { font-size: 27px; }
-      .study-strip { grid-template-columns: 1fr; margin-top: 48px; }
+      .story-media { width: min(100%, 560px); margin-inline: auto; }
+      .study-strip { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
       .study-item { min-height: auto; padding: 21px 23px; }
       .last-supper-section .story-grid { gap: 34px; }
       .mona-section .story-media { order: 0; }
-      .quote-block { font-size: 24px; }
+      .quote-block { font-size: clamp(22px, 4.8vw, 25px); }
       .mirror-section { padding: 75px 0 85px; }
+      .mirror-card h2 { font-size: clamp(34px, 7vw, 46px); overflow-wrap: anywhere; }
+      .secret-handwriting { font-size: clamp(21px, 4.8vw, 25px); }
     }
-    @media (max-width: 390px) {
-      .brand-caption { font-size: 8px; }
-      .hero-actions { align-items: flex-start; flex-direction: column; gap: 13px; }
+
+    @media (max-width: 480px) {
+      .nav-wrap { width: calc(100% - 28px); }
+      .brand { gap: 9px; }
+      .brand-mark { width: 34px; height: 34px; font-size: 22px; }
+      .brand-name { font-size: 17px; }
+      .brand-caption { font-size: 8px; letter-spacing: .12em; }
+      .main-nav {
+        left: -14px;
+        right: -14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 17px 22px 20px;
+      }
+      .main-nav a { font-size: 11px; }
+      .container { width: calc(100% - 30px); }
+      .hero { padding: 58px 0 66px; }
+      .hero-grid { gap: 38px; }
+      .eyebrow { gap: 8px; font-size: 9px; letter-spacing: .15em; line-height: 1.6; }
+      .eyebrow::before { width: 23px; flex: 0 0 23px; }
+      h1 { font-size: clamp(35px, 10.5vw, 49px); letter-spacing: -.04em; }
+      .hero-title-sub { margin-top: 13px; font-size: clamp(21px, 6vw, 28px); line-height: 1.12; }
+      .hero-subtitle { font-size: 20px; }
+      .hero-copy { font-size: 13px; }
+      .hero-actions { align-items: stretch; flex-direction: column; gap: 12px; }
+      .hero-actions a { width: 100%; }
       .hero-art-wrap { width: 88%; }
-      .hero-note { right: -17px; }
-      .image-caption { flex-direction: column; gap: 4px; }
+      .hero-art { padding: 12px; }
+      .hero-note { top: 8%; right: -17px; width: 91px; padding: 10px 7px; font-size: 13px; }
+      .hero-note small { font-size: 8px; }
+      .hero-art-wrap::after { bottom: -19px; font-size: 8px; letter-spacing: .15em; }
+      .section { padding: 64px 0; }
+      .section-heading { margin-bottom: 34px; }
+      .section-heading h2 { font-size: clamp(34px, 9vw, 43px); }
+      .section-intro { font-size: 13px; }
+      .story-copy h3 { font-size: 25px; }
+      .story-copy p { font-size: 13px; }
+      .dropcap::first-letter { font-size: 55px; }
+      .margin-note { padding: 15px 16px 15px 19px; font-size: 16px; }
+      .image-frame { padding: 9px; }
+      .image-frame .art-placeholder { inset: 9px; padding: 15px; }
+      .art-placeholder .placeholder-symbol { font-size: 54px; }
+      .art-placeholder span:last-child { font-size: 15px; }
+      .image-caption { flex-direction: column; gap: 5px; font-size: 9px; line-height: 1.5; }
+      .study-item { padding: 18px; }
+      .study-item strong { font-size: 23px; }
+      .composition-note { padding: 16px; }
+      .quote-block { padding: 24px 12px 20px; font-size: 22px; }
+      .mirror-section { padding: 62px 0 70px; }
+      .mirror-card { padding: 24px 17px; }
+      .mirror-card h2 { font-size: 33px; }
+      .mirror-description { font-size: 12px; }
+      .secret-paper { min-height: 145px; padding: 23px 10px; }
+      .secret-handwriting { font-size: 21px; }
+      .button-primary { max-width: 100%; padding-inline: 15px; font-size: 11px; }
+      .closing { padding: 58px 0 42px; }
+      .closing p { font-size: 18px; }
+      .site-footer { padding-inline: 15px; font-size: 9px; line-height: 1.6; }
     }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
       .reveal { opacity: 1; transform: none; }
@@ -647,10 +729,10 @@
         <div class="hero-art-wrap reveal reveal-delay-1">
           <div class="hero-art">
             <figure class="image-frame" style="margin:0">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Vitruvian_Man_by_Leonardo_da_Vinci.jpg/960px-Vitruvian_Man_by_Leonardo_da_Vinci.jpg" alt="Витрувианский человек — мой рисунок пропорций человеческого тела" loading="eager" fetchpriority="high">
-              <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">✧</span><span>Мой поиск гармонии человеческих пропорций</span></div>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Leonardo_da_Vinci_helicopter_and_lifting_wing.jpg/960px-Leonardo_da_Vinci_helicopter_and_lifting_wing.jpg" alt="Наброски механизмов и летательных аппаратов Леонардо да Винчи" loading="eager" fetchpriority="high">
+              <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">✧</span><span>Наброски механизмов и летательных аппаратов</span></div>
             </figure>
-            <div class="image-caption hero-caption"><span>«Витрувианский человек»</span><a href="https://commons.wikimedia.org/wiki/File:Vitruvian_Man_by_Leonardo_da_Vinci.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></div>
+            <div class="image-caption hero-caption"><span>Наброски летательных аппаратов из дневника (XV в.)</span><a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_helicopter_and_lifting_wing.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></div>
           </div>
           <div class="hero-note">«Моё первое правило — наблюдать»<small>Из моих размышлений</small></div>
         </div>
@@ -678,10 +760,10 @@
           <div class="story-media tall reveal reveal-delay-1">
             <figure style="margin:0">
               <div class="image-frame">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Madonna_of_the_Rocks_by_Leonardo_da_Vinci%2C_Louvre_version.jpg" alt="Моя картина «Мадонна в гроте»" loading="lazy">
-                <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">❧</span><span>Мадонна в гроте · свет, природа и человеческое чувство</span></div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leonardo_da_Vinci_-_Studies_of_plants_-_RL_12424.jpg/800px-Leonardo_da_Vinci_-_Studies_of_plants_-_RL_12424.jpg" alt="Ботанические зарисовки цветов и трав Леонардо да Винчи" loading="lazy">
+                <div class="art-placeholder" aria-hidden="true"><span class="placeholder-symbol">❧</span><span>Ботанические зарисовки цветов и трав</span></div>
               </div>
-              <figcaption class="image-caption"><span>«Мадонна в гроте», около 1483–1486</span><a href="https://commons.wikimedia.org/wiki/File:Madonna_of_the_Rocks_by_Leonardo_da_Vinci,_Louvre_version.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></figcaption>
+              <figcaption class="image-caption"><span>Ботанические наброски растений из дневника (около 1506–1510 гг.)</span><a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Studies_of_plants_-_RL_12424.jpg" target="_blank" rel="noopener noreferrer">Источник: Wikimedia Commons ↗</a></figcaption>
             </figure>
           </div>
         </div>
@@ -810,7 +892,10 @@
 
     // Аккуратная загрузка изображений и показ декоративной заглушки при ошибке.
     document.querySelectorAll('.image-frame img').forEach((img) => {
-      const markLoaded = () => img.classList.add('loaded');
+      const markLoaded = () => {
+        img.classList.add('loaded');
+        img.closest('.image-frame')?.classList.add('has-image');
+      };
       const markFailed = () => img.classList.add('failed');
       img.addEventListener('load', markLoaded, { once: true });
       img.addEventListener('error', markFailed, { once: true });
